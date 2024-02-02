@@ -47,6 +47,12 @@ npm run build
 
 ## Storybook
 
+To add the storybook in the project can flow these step-by-step: [storybook](https://storybook.js.org/docs/get-started/install)
 
+After this, to add the tailwind styles in the storybook we can add the style import into the `.storybook/preview.ts` file:
+
+```ts
+import '../src/index.css';
+```
 
 
