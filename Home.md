@@ -56,3 +56,9 @@ import '../src/index.css';
 ```
 
 like this: [preview.ts](https://github.com/mrcarromesa/tailwind-components/blob/main/.storybook/preview.ts)
+
+---
+
+## Playwright
+
+To add the Playwright we can flow these steps [playwright](https://playwright.dev/docs/intro)
