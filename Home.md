@@ -55,4 +55,4 @@ After this, to add the tailwind styles in the storybook we can add the style imp
 import '../src/index.css';
 ```
 
-
+like this: [preview.ts](https://github.com/mrcarromesa/tailwind-components/blob/main/.storybook/preview.ts)
