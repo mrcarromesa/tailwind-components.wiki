@@ -99,3 +99,27 @@ Choose the Static HTML and make some configurations, like this: [static.yml](htt
 
 And when you make some merge in the main branch the action update the GitHub page with changes.
 
+
+----
+
+## Publishing in NPM
+
+- To publish the package in npm we need create a Access Tokens, after this created, we need create a variable in github, with value from the npm token, the token starts with `npm_`, then in the github actions file we need add this:
+
+```yml
+publish:
+    runs-on: ubuntu-latest
+    needs: update_version
+    steps:
+      - uses: actions/checkout@v4
+      # Setup .npmrc file to publish to npm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmjs.org'
+      - run: git pull origin main
+      - run: npm ci
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+```
