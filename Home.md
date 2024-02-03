@@ -62,3 +62,15 @@ like this: [preview.ts](https://github.com/mrcarromesa/tailwind-components/blob/
 ## Playwright
 
 To add the Playwright we can flow these steps [playwright](https://playwright.dev/docs/intro)
+
+Make adjustments in the `playwright.config.ts` file is usefully, this way, we can await run the web server up before run the playwright tests:
+
+```ts
+ webServer: {
+    ignoreHTTPSErrors: true,
+    command: 'npm run build-storybook && npm run storybook:server',
+    url: 'http://127.0.0.1:6006',
+    reuseExistingServer: !process.env.CI,
+  },
+```
+
