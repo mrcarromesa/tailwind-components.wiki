@@ -35,7 +35,29 @@ dts({
     }),
 ```
 
-Finally create a `index.ts` file, in root from the project, then export the necessary components in this file, like this: [index.ts](https://github.com/mrcarromesa/tailwind-components/blob/main/index.ts)
+Create a `index.ts` file, in root from the project, then export the necessary components in this file, like this: [index.ts](https://github.com/mrcarromesa/tailwind-components/blob/main/index.ts)
+
+Make some adjustment in `package.json` like this:
+
+```json
+"main": "dist/index.umd.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.umd.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./dist/style.css": "./dist/style.css"
+  },
+  "files": [
+    "/dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+```
 
 - To test the build we can run the command:
 
