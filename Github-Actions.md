@@ -85,3 +85,17 @@ In Settings from project Security > Deploy keys `settings/keys` add the value fr
 After this, create the repository secret in Settings > Security > Secrets and variables > Actions, with value from private key. In this project was created with `TOKEN_GH` name.
 
 
+----
+
+## Publishing source for Github Pages site
+
+- This documentation help to make this: [Publishing with a custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+
+- Basically make some configurations like this:
+
+<img width="1234" alt="image" src="https://github.com/mrcarromesa/tailwind-components/assets/17169973/2015758f-dcac-4f7c-b348-9103fe136f66">
+
+Choose the Static HTML and make some configurations, like this: [static.yml](https://github.com/mrcarromesa/tailwind-components/blob/main/.github/workflows/static.yml)
+
+And when you make some merge in the main branch the action update the GitHub page with changes.
+
